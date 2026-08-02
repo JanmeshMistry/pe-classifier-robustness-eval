@@ -1,0 +1,11 @@
+.vercel/
+.env*
+node_modules/
+*.exe
+*.dll
+*.joblib
+*.sys
+*.log
+*.csv
+*.pdf
+pe-sentinel.json
