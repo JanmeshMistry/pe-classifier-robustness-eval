@@ -7,3 +7,10 @@ export const rules = [
   ['DEP flag absent', 10, 'The image does not declare NX compatibility.'],
   ['No executable section', 5, 'No section declares execute permission. Resource-only libraries can be valid.']
 ]
+export function entropy(bytes) {
+  const counts = new Uint32Array(256)
+  for (const b of bytes) counts[b]++
+  let h = 0
+  for (const n of counts) if (n) h -= n / bytes.length * Math.log2(n / bytes.length)
+  return +h.toFixed(4)
+}
