@@ -53,3 +53,22 @@ export function inspect(buffer) {
     entry,sections,score,level: score>=50?'High':score>=20?'Review':'Low',
     findings:rules.filter((_,i)=>hits[i]).map(([title,points,reason])=>({title,points,reason}))}
 }
+
+// A parser fixture only. It contains no program instructions.
+export function example(){
+  const buffer=new ArrayBuffer(4608), v=new DataView(buffer), bytes=new Uint8Array(buffer)
+  const word=(i,n)=>v.setUint16(i,n,true), dword=(i,n)=>v.setUint32(i,n,true)
+  word(0,23117);dword(60,128);dword(128,17744);word(132,34404);word(134,3)
+  word(148,240);word(152,523);word(222,320)
+  let seed=773
+  for(const [i,name] of ['.meta','.data','.rsrc'].entries()){
+    const p=392+i*40, raw=512+i*1024, n=i===2?2048:1024
+    bytes.set(new TextEncoder().encode(name),p)
+    dword(p+8,n);dword(p+12,(i+1)*4096);dword(p+16,n);dword(p+20,raw);dword(p+36,0x40000040)
+    for(let j=0;j<n;j++){
+      seed=(Math.imul(seed,1664525)+1013904223)>>>0
+      bytes[raw+j]=(seed>>>24) % [8,41,256][i]
+    }
+  }
+  return buffer
+}
