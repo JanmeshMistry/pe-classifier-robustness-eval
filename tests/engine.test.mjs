@@ -11,3 +11,7 @@ test('example is deterministic and read-only',()=>{
  assert.deepEqual(report.sections.map(s=>s.name),['.meta','.data','.rsrc'])
  assert.equal(report.findings.reduce((n,f)=>n+f.points,0),report.score)
 })
+test('entropy has known bounds',()=>{
+ assert.equal(entropy(new Uint8Array(400)),0)
+ assert.equal(entropy(Uint8Array.from({length:256},(_,i)=>i)),8)
+})
