@@ -15,3 +15,9 @@ test('entropy has known bounds',()=>{
  assert.equal(entropy(new Uint8Array(400)),0)
  assert.equal(entropy(Uint8Array.from({length:256},(_,i)=>i)),8)
 })
+test('all truncated examples fail cleanly',()=>{
+ const input=example()
+ for(let n=0;n<input.byteLength;n++){
+  assert.throws(()=>inspect(input.slice(0,n)),e=>e.constructor===Error)
+ }
+})
