@@ -21,3 +21,10 @@ test('all truncated examples fail cleanly',()=>{
   assert.throws(()=>inspect(input.slice(0,n)),e=>e.constructor===Error)
  }
 })
+test('rejects invalid signatures and offsets',()=>{
+ for(const i of [0,60,128,152]){
+  const b=example()
+  new DataView(b).setUint32(i,0xffffffff,true)
+  assert.throws(()=>inspect(b),/DOS|PE|optional/)
+ }
+})
