@@ -28,3 +28,8 @@ test('rejects invalid signatures and offsets',()=>{
   assert.throws(()=>inspect(b),/DOS|PE|optional/)
  }
 })
+test('does not count overlapping raw ranges twice',()=>{
+ const b=example()
+ new DataView(b).setUint32(452,512,true)
+ assert.throws(()=>inspect(b),/Overlapping/)
+})
