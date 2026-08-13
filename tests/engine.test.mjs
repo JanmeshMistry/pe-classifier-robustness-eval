@@ -33,3 +33,13 @@ test('does not count overlapping raw ranges twice',()=>{
  new DataView(b).setUint32(452,512,true)
  assert.throws(()=>inspect(b),/Overlapping/)
 })
+test('identifies PE32 DLL metadata',()=>{
+ const b=example(),v=new DataView(b)
+ v.setUint16(132,332,true)
+ v.setUint16(152,267,true)
+ v.setUint16(150,8192,true)
+ const r=inspect(b)
+ assert.equal(r.type,'DLL')
+ assert.equal(r.format,'PE32')
+ assert.equal(r.architecture,'x86')
+})
