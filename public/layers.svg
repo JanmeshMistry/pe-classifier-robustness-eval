@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320">
+<defs>
+<pattern id="grid" width="48" height="24" patternUnits="userSpaceOnUse"><path d="M0 0 48 24M0 24 48 0" stroke="#8297a7" opacity=".23" stroke-width=".7"/></pattern>
+<linearGradient id="steel" x2="1" y2="1"><stop stop-color="#43505c"/><stop offset="1" stop-color="#171d26"/></linearGradient>
+<linearGradient id="fire" x2=".9" y2=".4"><stop stop-color="#ff9251"/><stop offset="1" stop-color="#ff4512"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#ff5718" stop-opacity=".36"/><stop offset="1" stop-color="#fe5718" stop-opacity="0"/></radialGradient>
+<g id="chip" stroke-linejoin="round"><path d="M97 123v12l143 72 143-72v-12" fill="#151922" stroke="#71808c"/><path d="M97 123 240 52 383 123 240 195Z" fill="url(#steel)" stroke="#9ba8b1"/><path d="M113 124 240 61 367 124 240 187Z" fill="url(#grid)" stroke="#73828c"/><path d="m118 140 65 33" stroke="#ff763c" stroke-dasharray="4 4" stroke-width="3"/></g>
+</defs>
+<path fill="url(#grid)" d="M0 0h480v320H0z"/>
+<ellipse cx="244" cy="142" rx="228" ry="150" fill="url(#halo)"/>
+<g fill="none" stroke="#b1bdc5" opacity=".6"><path d="m36 200 200 100 207-103M37 118 238 17 441 118" stroke-dasharray="3 5"/><path d="M48 81h12m-6-6v12M405 248h12m-6-6v12M70 252h12m-6-6v12M395 56h12m-6-6v12"/></g>
+<use href="#chip" y="75"/><use href="#chip" y="37"/>
+<path d="M97 123v12l143 72 143-72v-12" fill="#c2380c" stroke="#ff8135"/>
+<path d="M97 123 240 52 383 123 240 195Z" fill="url(#fire)" stroke="#ffbe8b" stroke-width="2"/>
+<g transform="matrix(1 .5 -1 .5 240 63)" stroke="#fff4e6" fill="none" stroke-width="3">
+<path d="M28 29h-5v18m0 30v18h18m53 0h6V77m0-30V29H83"/>
+<path d="M43 36h28l12 12v38H43zM70 36v14h13M51 60h24M51 68h24M51 76h15"/>
+</g>
+<path d="M94 121v88M386 121v88M240 199v87" stroke="#ff824d" stroke-dasharray="3 4"/>
+<path d="m316 83 56-28h53M148 224l-47 23H41" fill="none" stroke="#ff885c"/>
+<g fill="#ff996a"><circle cx="316" cy="83" r="3"/><circle cx="148" cy="224" r="3"/></g>
+<g fill="#e4e7ee" font-size="10" font-family="monospace" letter-spacing="1"><text x="374" y="47">HEADER</text><text x="39" y="239">SECTIONS</text></g>
+</svg>
