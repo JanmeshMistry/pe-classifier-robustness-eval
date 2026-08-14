@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PE Sentinel · Windows file inspector</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="#scan"><img src="mark.svg" width="35" height="38" alt="">PE Sentinel</a>
+<nav><a href="#scan">Scanner</a><a href="#history">History</a><a href="#rules">Scoring guide</a></nav>
+<span class="local"><i></i> Local processing</span>
+</div></header>
+<main class="wrap">
+<section id="scan">
+<div class="intro"><div><div class="eyebrow">STATIC ANALYSIS &nbsp; / &nbsp; WINDOWS PE</div><h1>File scanner</h1></div>
+<button class="outline" id="demo"><span data-icon="play"></span>Try an example</button></div>
+<div class="hero" id="drop">
+<div class="copy">
+<span class="badge" data-icon="upload"></span>
+<h2>Drop files here to inspect</h2>
+<p>Choose up to 20 EXE or DLL files, 64 MiB each.</p>
+<button class="primary" id="browse"><span data-icon="folder"></span>Choose files</button>
+<input type="file" multiple id="files" hidden accept=".exe,.dll,.sys,.ocx,.scr,.cpl">
+</div>
+<img class="art" alt="" src="layers.svg">
+</div>
+<div class="privacy"><span data-icon="lock"></span>Files stay in your browser. Nothing is uploaded or executed.</div>
+<p role="status" id="message"></p>
+<div class="row"><h2>Scan results <small id="count">0</small></h2><div class="actions" id="actions" hidden>
+<button id="reset">Clear</button><button class="outline" id="export"><span data-icon="down"></span>Export batch</button></div></div>
+<div id="results"></div>
+</section>
+<section id="history" hidden><div class="row"><h1>Scan history</h1><button class="outline" id="erase">Clear history</button></div>
+<p>Save up to 30 reports on this browser, including file names and hashes. File contents are never stored.</p>
+<label><input type="checkbox" id="remember"> Remember future scans on this device</label>
+<div id="saved"></div></section>
+<section id="rules" hidden><div class="eyebrow">REFERENCE &nbsp; / &nbsp; RULESET 1.0</div><h1>Scoring guide</h1>
+<p>Each matching rule adds its points once per file. The score prioritizes manual review. It does not estimate the probability of malware or certify that a file is safe.</p>
+<div class="key"><b class="Low">Low · 0–19</b><b class="Review">Review · 20–49</b><b class="High">High · 50–100</b></div>
+<div id="guide" class="panel"></div>
+<p>The scanner reads structural fields in Windows Portable Executable files. It does not validate signatures, observe runtime behavior or check reputation. Use trusted security tools before opening unknown files.</p></section>
+</main>
+<footer class="wrap"><span>PE Sentinel · v1.0</span><a href="#rules">How scoring works ↗</a></footer>
+<dialog id="detail"></dialog>
+<dialog id="formats"><div class="row"><h2>Export batch</h2><button data-close>Close</button></div><p>Include all current results and rejected files.</p><div class="actions"><button class="outline" id="json">JSON report</button><button class="outline" id="csv">CSV summary</button></div></dialog>
+</body></html>
