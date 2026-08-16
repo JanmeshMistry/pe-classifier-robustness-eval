@@ -28,3 +28,16 @@ button:disabled{opacity:.6;cursor:wait}
 :focus-visible{outline:3px solid #518efe;outline-offset:3px}
 .outline{background:white;border:1px solid #d5dbe0;box-shadow:0 2px 3px #14233205}
 svg{width:18px;height:18px;display:block;flex:none}
+.hero{position:relative;overflow:hidden;background:#171d25;border-radius:20px;color:white;min-height:308px;display:flex;align-items:center}
+.hero:after{content:"";inset:12px;position:absolute;border:1px dashed #b6c2ce47;border-radius:12px;pointer-events:none}
+.hero.drag:after{border:3px dashed #ff824b;background:#ff622013}
+.copy{padding:44px 5%;position:relative;z-index:1;pointer-events:none}
+.copy h2{font-size:clamp(24px,3vw,31px);letter-spacing:-1px}
+.copy p{margin:8px 0 24px;color:#c1cad4}
+.badge{display:inline-grid;place-items:center;color:#ff834e;border:1px solid #ff814952;background:#ff76271c;width:46px;height:46px;border-radius:12px;margin-bottom:19px}
+.badge svg{width:24px;height:24px}
+.primary{background:var(--accent);color:white;padding:14px 22px;pointer-events:auto}
+.primary:hover{background:#df4412}
+.art{position:absolute;right:1%;height:107%;width:50%;object-fit:contain;mask-image:linear-gradient(90deg,transparent,#000 19%,#000 89%,transparent);pointer-events:none}
+.privacy{font-size:13px;color:var(--muted);gap:8px;margin:15px 0 38px}
+.privacy svg{width:15px}
