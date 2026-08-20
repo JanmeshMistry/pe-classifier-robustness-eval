@@ -1,0 +1,16 @@
+import {rules} from './engine.mjs'
+const $ = id => document.getElementById(id)
+const paths={
+ upload:'M12 16V3m-6 6 6-6 6 6M3 15v5h18v-5',
+ folder:'M2 6V4h8l2 3h10v13H2zM2 10h20',
+ lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 5v2',
+ play:'M7 4v16l13-8z',down:'M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4',
+ file:'M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h4',
+ next:'M9 5l7 7-7 7',tray:'M3 14l4-10h10l4 10v6H3zM3 14h5l2 3h4l2-3h5'
+}
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'
+document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon))
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const bytes=n=>n>=1048576?(n/1048576).toFixed(2)+' MiB':n>=1024?(n/1024).toFixed(1)+' KiB':n+' B'
+const rule=([title,points,reason])=>'<div class="rule"><b>+'+points+'</b><div><strong>'+esc(title)+'</strong><p>'+esc(reason)+'</p></div></div>'
+$('guide').innerHTML=rules.map(rule).join('')
