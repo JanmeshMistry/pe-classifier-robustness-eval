@@ -14,3 +14,27 @@ const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll
 const bytes=n=>n>=1048576?(n/1048576).toFixed(2)+' MiB':n>=1024?(n/1024).toFixed(1)+' KiB':n+' B'
 const rule=([title,points,reason])=>'<div class="rule"><b>+'+points+'</b><div><strong>'+esc(title)+'</strong><p>'+esc(reason)+'</p></div></div>'
 $('guide').innerHTML=rules.map(rule).join('')
+let results=[], history=[], busy=false
+const key='pe-sentinel-v1'
+try{
+ history=JSON.parse(localStorage.getItem(key)||'[]')
+ $('remember').checked=localStorage.getItem(key+'-enabled')==='yes'
+}catch{history=[]}
+function persist(){
+ try{
+  localStorage.setItem(key,JSON.stringify(history))
+  localStorage.setItem(key+'-enabled',$('remember').checked?'yes':'no')
+ }catch{alert('Browser storage unavailable. Changes are limited to this tab.')}
+}
+$('remember').onchange=persist
+$('erase').onclick=()=>{
+ if(confirm('Delete all saved reports from this browser?')){history=[];persist();render()}
+}
+function route(){
+ const page=['history','rules'].includes(location.hash.slice(1))?location.hash.slice(1):'scan'
+ document.querySelectorAll('main>section').forEach(x=>x.hidden=x.id!==page)
+ document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+page))
+ window.scrollTo(0,0)
+}
+window.onhashchange=route
+route()
