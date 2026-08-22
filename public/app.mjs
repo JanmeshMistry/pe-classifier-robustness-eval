@@ -58,3 +58,21 @@ function render(){
  list('results',results)
  list('saved',history)
 }
+function detail(r){
+ const d=$('detail')
+ d.innerHTML='<div class="row"><h2>'+esc(r.name)+'</h2><button data-close>Close ×</button></div>'
+ if(r.error)d.innerHTML+='<p>'+esc(r.error)+'</p>'
+ else{
+  d.innerHTML+='<div class="row"><b class="'+esc(r.level)+'">'+esc(r.level)+' · '+esc(r.score)+' / 100</b><span>'+esc([r.format,r.architecture,r.type,bytes(r.size)].join(' · '))+'</span></div>'+
+  '<p>Review priority only. A low score does not establish safety.</p><strong>SHA-256</strong><code>'+esc(r.sha256)+'</code><h3>Why this score?</h3>'+
+  (r.findings.length?'<div class="panel">'+r.findings.map(f=>rule([f.title,f.points,f.reason])).join('')+'</div>':'<p>No scoring rules matched.</p>')+
+  '<h3>Section entropy</h3><table><thead><tr><th>NAME</th><th>SIZE</th><th>FLAGS</th><th>BITS / BYTE</th></tr></thead><tbody>'+
+  r.sections.map(s=>'<tr><td>'+esc(s.name)+'</td><td>'+bytes(s.bytes)+'</td><td>'+esc(s.permissions)+'</td><td>'+esc(s.entropy)+'<meter min="0" max="8" value="'+esc(s.entropy)+'"></meter></td></tr>').join('')+
+  '</tbody></table><p>R = read · W = write · X = execute. High entropy can indicate compressed data.</p>'
+ }
+ d.innerHTML+='<div class="actions"><button class="outline" id="single">Save JSON</button><button class="outline" id="print">Print / Save PDF</button></div>'
+ $('single').onclick=()=>save([r],'json')
+ $('print').onclick=()=>window.print()
+ d.showModal()
+}
+document.addEventListener('click',e=>{if(e.target.matches('[data-close]'))e.target.closest('dialog').close()})
