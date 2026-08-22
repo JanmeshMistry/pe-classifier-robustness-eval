@@ -38,3 +38,23 @@ function route(){
 }
 window.onhashchange=route
 route()
+function list(id,records){
+ const target=$(id)
+ target.className='panel'
+ target.innerHTML=records.length?'':'<div class="empty">'+icon('tray')+'<strong>'+(id==='saved'?'No saved scans':'No files scanned yet')+'</strong><p>'+(id==='saved'?'Turn on history to keep future reports.':'Choose a file or try the example to see a report here.')+'</p></div>'
+ for(const r of records){
+  const btn=document.createElement('button')
+  const level=r.error?'Invalid':r.level
+  btn.className='item'
+  btn.innerHTML='<span class="filename">'+icon('file')+'<span>'+esc(r.name)+'<em>'+esc(r.error||[r.format,r.architecture,bytes(r.size)].join(' · '))+'</em></span></span><span class="meta">'+new Date(r.time).toLocaleDateString()+'</span><strong>'+(r.error?'—':esc(r.score)+' / 100')+'</strong><b class="'+esc(level)+'">'+esc(level)+'</b>'+icon('next')
+  btn.onclick=()=>detail(r)
+  target.append(btn)
+ }
+}
+function render(){
+ $('count').textContent=results.length
+ $('actions').hidden=!results.length || busy
+ $('erase').disabled=!history.length
+ list('results',results)
+ list('saved',history)
+}
