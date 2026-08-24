@@ -76,3 +76,18 @@ function detail(r){
  d.showModal()
 }
 document.addEventListener('click',e=>{if(e.target.matches('[data-close]'))e.target.closest('dialog').close()})
+function save(rows,format){
+ const keys=['name','time','size','sha256','architecture','format','level','score','error']
+ const quote=v=>'"'+String(v??'').replace(/^[\s]*[=+@-]/,"'$&").replaceAll('"','""')+'"'
+ const csv=format==='csv'
+ const body=csv?[keys.join(','),...rows.map(r=>keys.map(k=>quote(r[k])).join(','))].join('\r\n'):JSON.stringify({ruleset:'1.0',reports:rows},null,2)
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([body],{type:csv?'text/csv':'application/json'}))
+ a.download='pe-sentinel.'+format
+ a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ $('formats').close()
+}
+$('export').onclick=()=>$('formats').showModal()
+for(const id of ['json','csv'])$(id).onclick=()=>save(results,id)
+$('reset').onclick=()=>{results=[];$('message').textContent='';render()}
