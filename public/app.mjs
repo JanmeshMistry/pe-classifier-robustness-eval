@@ -91,3 +91,36 @@ function save(rows,format){
 $('export').onclick=()=>$('formats').showModal()
 for(const id of ['json','csv'])$(id).onclick=()=>save(results,id)
 $('reset').onclick=()=>{results=[];$('message').textContent='';render()}
+function analyze(file){
+ return new Promise((resolve,reject)=>{
+  const worker=new Worker('./worker.mjs',{type:'module'})
+  const done=value=>{clearTimeout(timer);worker.terminate();resolve(value)}
+  const timer=setTimeout(()=>done({error:'Analysis timed out.'}),30000)
+  worker.onmessage=e=>done(e.data)
+  worker.onerror=()=>done({error:'Analysis worker unavailable. Use HTTPS or localhost.'})
+  worker.postMessage(file)
+ })
+}
+async function scan(files){
+ if(busy||!files.length)return
+ if(files.length>20){$('message').textContent='Choose up to 20 files at a time.';return}
+ busy=true
+ results=[]
+ $('browse').disabled=$('demo').disabled=true
+ render()
+ for(const file of files){
+  const name=file?file.name:'Example · synthetic PE'
+  $('message').textContent='Inspecting '+(results.length+1)+' of '+files.length+'…'
+  const report=await analyze(file).catch(e=>({error:e.message}))
+  const row={name,time:new Date().toISOString(),...report}
+  results.push(row)
+  if($('remember').checked){history=[row,...history].slice(0,30);persist()}
+  render()
+ }
+ busy=false
+ $('browse').disabled=$('demo').disabled=false
+ $('message').textContent=''
+ render()
+ if(results.length===1)detail(results[0])
+ else $('results').scrollIntoView({block:'nearest'})
+}
