@@ -124,3 +124,12 @@ async function scan(files){
  if(results.length===1)detail(results[0])
  else $('results').scrollIntoView({block:'nearest'})
 }
+$('demo').onclick=()=>scan([null])
+$('browse').onclick=()=>$('files').click()
+$('files').onchange=e=>{scan([...e.target.files]);e.target.value=''}
+window.ondragover=e=>e.preventDefault()
+window.ondrop=e=>e.preventDefault()
+$('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('drag')}
+$('drop').ondragleave=()=>$('drop').classList.remove('drag')
+$('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('drag');scan([...e.dataTransfer.files])}
+render()
